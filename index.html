@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>语以跚小商铺 · 资源驿站</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #f5f2ee;
+    --ink: #1a1714;
+    --accent: #c17b5e;
+    --accent-deep: #a56348;
+    --light: #e3dbd1;
+    --muted: #7f756c;
+    --card: #fffefc;
+    --shadow: 0 4px 12px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
+    --shadow-hover: 0 12px 24px -10px rgba(0,0,0,0.08);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 350;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .noise {
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  header {
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+
+  header h1 {
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    font-weight: 530;
+    letter-spacing: -0.3px;
+  }
+
+  header p {
+    margin-top: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* 顶部双按钮 */
+  .hero-btns {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-btn {
+    padding: 0.55rem 1.4rem;
+    border-radius: 60px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    font-weight: 450;
+  }
+
+  .hero-btn.primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .hero-btn.primary:hover { background: var(--accent); }
+
+  .hero-btn.secondary {
+    background: rgba(193,123,94,0.12);
+    color: var(--accent-deep);
+    border: 1px solid rgba(193,123,94,0.3);
+  }
+  .hero-btn.secondary:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+  .notice {
+    background: var(--ink);
+    color: #ece6df;
+    padding: 0.9rem 1.5rem;
+    font-size: 0.78rem;
+    line-height: 1.75;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .notice strong { color: var(--accent); font-weight: 500; }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.2rem 4rem;
+  }
+
+  section {
+    margin-bottom: 2.6rem;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    scroll-margin-top: 5rem;
+  }
+
+  section:nth-child(1) { animation-delay: 0.05s; }
+  section:nth-child(2) { animation-delay: 0.1s; }
+  section:nth-child(3) { animation-delay: 0.15s; }
+  section:nth-child(4) { animation-delay: 0.2s; }
+  section:nth-child(5) { animation-delay: 0.25s; }
+  section:nth-child(6) { animation-delay: 0.3s; }
+  section:nth-child(7) { animation-delay: 0.35s; }
+  section:nth-child(8) { animation-delay: 0.4s; }
+  section:nth-child(9) { animation-delay: 0.45s; }
+  section:nth-child(10) { animation-delay: 0.5s; }
+  section:nth-child(11) { animation-delay: 0.55s; }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--light);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(0,0,0,0.04);
+    border-radius: 20px;
+    padding: 1.3rem 1.4rem;
+    margin-bottom: 0.9rem;
+    box-shadow: var(--shadow);
+    transition: all 0.2s ease;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(193,123,94,0.2);
+    transform: translateY(-2px);
+  }
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 550;
+    margin-bottom: 0.65rem;
+  }
+
+  .card-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.7rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    background: var(--light);
+    padding: 0.2rem 0.7rem;
+    border-radius: 30px;
+    color: #4e443c;
+  }
+
+  .tag.vpn { background: rgba(193,123,94,0.12); color: var(--accent-deep); }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-size: 0.87rem;
+    gap: 1rem;
+  }
+
+  .price-row:last-child { border-bottom: none; }
+
+  .price-row-left { flex: 1; }
+  .price-row-left .sub { font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
+
+  .price {
+    font-family: 'DM Mono', monospace;
+    font-weight: 450;
+    color: var(--accent);
+    background: rgba(193,123,94,0.08);
+    padding: 0.2rem 0.6rem;
+    border-radius: 30px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  /* 梯子方案 */
+  .vpn-plan {
+    background: var(--card);
+    border: 1px solid rgba(0,0,0,0.04);
+    border-radius: 16px;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 0.8rem;
+    box-shadow: var(--shadow);
+  }
+
+  .vpn-plan-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .vpn-plan-price {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .vpn-plan-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* 广播剧单本展开 */
+  .toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(193,123,94,0.08);
+    border: 1px solid rgba(193,123,94,0.2);
+    padding: 0.35rem 0.9rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.6rem;
+  }
+
+  .toggle-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+  .toggle-content {
+    display: none;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--light);
+  }
+
+  .toggle-content.open { display: block; }
+
+  .drama-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .drama-item {
+    font-size: 0.78rem;
+    background: var(--light);
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    color: var(--ink);
+  }
+
+  /* 肉文群卡片 */
+  .highlight-card {
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 20px;
+    padding: 1.3rem 1.4rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .highlight-card .card-title { color: var(--bg); margin-bottom: 0.5rem; }
+  .highlight-card .card-desc { color: #b1a79e; }
+  .highlight-card .price { background: rgba(255,255,255,0.1); color: #e8c9b6; }
+
+  /* 联系方式 */
+  .contact-box {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    border-radius: 28px;
+  }
+
+  .contact-box h3 { font-size: 1.1rem; margin-bottom: 0.8rem; font-weight: 450; }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin: 1rem 0 0.8rem;
+  }
+
+  .btn-copy {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.5rem 1.2rem;
+    border-radius: 60px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: #e8e0d8;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-copy:hover { background: var(--accent); border-color: var(--accent); color: white; }
+
+  .contact-box p { font-size: 0.72rem; color: #b1a79e; margin-top: 0.8rem; line-height: 1.6; }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  #toast-message {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: #1e1b18e6;
+    backdrop-filter: blur(12px);
+    color: #f2e9e1;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.6rem 1.3rem;
+    border-radius: 60px;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+
+  #toast-message.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+  .pay-btn {
+    margin-top: 1rem;
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 0.5rem 1.4rem;
+    border-radius: 30px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .pay-btn:hover { background: var(--accent); }
+
+  #payModal { display: none; }
+  #payModal.open { display: flex; }
+
+  /* 通用浮窗 */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: #fffefc;
+    border-radius: 24px;
+    padding: 1.8rem 1.5rem;
+    max-width: 420px;
+    width: 100%;
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 0.8rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--muted);
+  }
+
+  .modal-title {
+    font-size: 1rem;
+    font-weight: 550;
+    margin-bottom: 1.2rem;
+    padding-right: 1.5rem;
+  }
+
+  /* 问卷浮窗 */
+  .quiz-link-list {
+    display: none;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .quiz-link-list.open {
+    display: flex;
+  }
+
+  .quiz-link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    border: 1px solid var(--light);
+  }
+
+  .quiz-link-item:hover {
+    background: rgba(193,123,94,0.08);
+    border-color: rgba(193,123,94,0.3);
+  }
+
+  .quiz-link-item span.arrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+  }
+
+  /* 可点击商品行 */
+  .item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.06);
+    background: var(--bg);
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    gap: 0.8rem;
+    user-select: none;
+  }
+  .item-row:last-child { margin-bottom: 0; }
+  .item-row:hover { border-color: rgba(193,123,94,0.35); background: rgba(193,123,94,0.05); }
+  .item-row:active { transform: scale(0.98); opacity: 0.85; }
+  .item-row-left { flex: 1; }
+  .item-row-left .name { font-size: 0.88rem; }
+  .item-row-left .sub { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+  .item-row-arrow { font-size: 0.75rem; color: var(--accent); font-family: 'DM Mono', monospace; }
+
+  /* 可点击tag */
+  .tag-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    background: var(--light);
+    padding: 0.35rem 0.85rem;
+    border-radius: 30px;
+    color: #4e443c;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .tag-btn:hover { border-color: rgba(193,123,94,0.4); background: rgba(193,123,94,0.08); color: var(--accent-deep); }
+  .tag-btn:active { transform: scale(0.95); }
+
+  /* 价格弹窗 */
+  #priceModal { display: none; }
+  #priceModal.open { display: flex; }
+  .price-modal-name { font-size: 1.05rem; font-weight: 550; margin-bottom: 0.3rem; }
+  .price-modal-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.6; }
+  .price-modal-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .price-modal-btns { display: flex; gap: 0.6rem; }
+  .price-modal-btns button {
+    flex: 1;
+    padding: 0.65rem 0.5rem;
+    border-radius: 30px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .price-modal-btns button:active { transform: scale(0.96); }
+  .btn-pay { background: var(--ink); color: var(--bg); }
+  .btn-pay:hover { background: var(--accent); }
+  .btn-qq { background: rgba(193,123,94,0.1); color: var(--accent-deep); border: 1px solid rgba(193,123,94,0.3) !important; }
+  .btn-qq:hover { background: var(--accent); color: white; }
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    background: rgba(193,123,94,0.08);
+    border: 1px solid rgba(193,123,94,0.2);
+    color: var(--accent-deep);
+    padding: 0.3rem 0.9rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .section-pay-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+  .section-pay-btn:active { transform: scale(0.95); opacity: 0.85; }
+
+  .hero-btn:active { transform: scale(0.95); opacity: 0.85; }
+  .btn-copy:active { transform: scale(0.95); opacity: 0.85; }
+  .toggle-btn:active { transform: scale(0.95); }
+  .quiz-link-item:active { transform: scale(0.98); }
+
+  /* 锚点导航 */
+  .nav-bar {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.8rem 1.2rem;
+    scrollbar-width: none;
+    background: var(--bg);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    white-space: nowrap;
+    padding: 0.3rem 0.8rem;
+    border-radius: 30px;
+    background: var(--light);
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .nav-pill:hover { background: var(--accent); color: white; }
+
+  /* 回到顶部 */
+  #backToTop {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: background 0.2s;
+  }
+  #backToTop.visible { display: flex; }
+  #backToTop:hover { background: var(--accent); }
+
+  @media (max-width: 480px) {
+    main { padding: 1.5rem 1rem; }
+    .card { padding: 1rem 1.1rem; }
+    .contact-actions { flex-direction: column; align-items: center; }
+    .btn-copy { width: 80%; }
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div id="toast-message">✓ 已复制</div>
+
+<header>
+  <h1>语以跚小商铺 ˶•‿•˶</h1>
+  <p>资源 · 安装 · 代找 · AI服务</p>
+  <div class="hero-btns">
+    <button class="hero-btn primary" id="openQuizModal">免费链接点这里</button>
+    <button class="hero-btn secondary" id="openWorkModal">干活点这里</button>
+  </div>
+</header>
+
+<!-- 价格弹窗 -->
+<div id="priceModal" class="modal-overlay">
+  <div class="modal-box" style="max-width:340px;">
+    <button class="modal-close" id="closePriceModal">✕</button>
+    <div class="price-modal-name" id="priceModalName"></div>
+    <div class="price-modal-sub" id="priceModalSub"></div>
+    <div class="price-modal-price" id="priceModalPrice"></div>
+    <div class="price-modal-btns" id="priceModalBtns">
+      <button class="btn-pay" id="priceModalPay">💳 去付款</button>
+      <button class="btn-qq" id="priceModalQQ">📋 复制QQ号</button>
+    </div>
+  </div>
+</div>
+
+<!-- 收款码弹窗 -->
+<div id="payModal" class="modal-overlay" style="display:none;">
+  <div class="modal-box">
+    <button id="closePayModal" class="modal-close">✕</button>
+    <p style="font-family:'DM Mono',monospace; font-size:0.72rem; color:#7f756c; margin-bottom:1rem; line-height:1.6;">付款后请截图保存<br>发送截图联系我可加快发货速度</p>
+    <img id="payQR" src="payment.png" alt="收款码" style="width:100%; border-radius:12px; display:block;">
+    <div style="display:flex;gap:0.6rem;margin-top:1rem;">
+      <button id="downloadPayBtn" style="flex:1;background:#1a1714;color:#f5f2ee;border:none;padding:0.6rem 1rem;border-radius:30px;font-family:'DM Mono',monospace;font-size:0.78rem;cursor:pointer;">⬇ 保存到相册</button>
+      <button id="copyQQFromPay" style="flex:1;background:rgba(193,123,94,0.1);color:var(--accent-deep);border:1px solid rgba(193,123,94,0.3);padding:0.6rem 1rem;border-radius:30px;font-family:'DM Mono',monospace;font-size:0.78rem;cursor:pointer;">📋 复制 QQ 号</button>
+    </div>
+  </div>
+</div>
+
+<!-- 问卷浮窗 -->
+<div id="quizModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closeQuizModal">✕</button>
+    <div class="modal-title">免费链接点这里</div>
+
+    <!-- 性格测试 -->
+    <button class="toggle-btn quiz-toggle" data-target="quizCat1" style="margin-top:0;">🧠 性格测试 ▾</button>
+    <div class="toggle-content quiz-link-list" id="quizCat1">
+      <a class="quiz-link-item" href="https://www.16personalities.com/ch" target="_blank">MBTI <span class="arrow">→</span></a>
+      <a class="quiz-link-item" href="https://www.enneagramtest.net/" target="_blank">九型人格 <span class="arrow">→</span></a>
+      <a class="quiz-link-item" href="https://bigfive-test.com/zh-hant" target="_blank">Big Five <span class="arrow">→</span></a>
+      <a class="quiz-link-item" href="http://themint.asia/" target="_blank">信息素 <span class="arrow">→</span></a>
+      <a class="quiz-link-item" href="http://qst.darkfactor.org/" target="_blank">黑暗人格 <span class="arrow">→</span></a>
+    </div>
+
+    <!-- 关系向 -->
+    <button class="toggle-btn quiz-toggle" data-target="quizCat2">💞 关系向 ▾</button>
+    <div class="toggle-content quiz-link-list" id="quizCat2">
+      <a class="quiz-link-item" href="https://5lovelanguages.com/quizzes/love-language" target="_blank">爱之语 <span class="arrow">→</span></a>
+    </div>
+
+    <!-- 好玩的 -->
+    <button class="toggle-btn quiz-toggle" data-target="quizCat3">🎮 好玩的 ▾</button>
+    <div class="toggle-content quiz-link-list" id="quizCat3">
+      <a class="quiz-link-item" href="https://static.coze.site/7641085297920409894-data_volume/files/%E6%89%80%E6%9C%89%E5%AF%B9%E8%AF%9D/%E4%B8%BB%E5%AF%B9%E8%AF%9D/%E7%88%B1%E8%B1%86%E6%A8%A1%E6%8B%9F%E5%99%A8/v2.html?sign=1781756367-dd370ad049-0-e95522e977c0a2e526e2bd66c7537a5b1eca1922b7963c3dd4aeac4330973d18" target="_blank">明星模拟器 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- 干活浮窗 -->
+<div id="workModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closeWorkModal">✕</button>
+    <div class="modal-title">想来干活？填完发给我</div>
+    <div style="font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--muted); margin-bottom:1rem; line-height:1.8;">
+      1. 喜欢钱吗？<br>
+      2. 名字：<br>
+      3. 年龄：<br>
+      4. 性别：<br>
+      5. 有没有赚钱经验：<br>
+      6. 有没有网上找各种东西的经验：<br>
+      7. 是否擅长与人沟通交流：<br>
+      8. 有什么爱好：<br>
+      9. 有多少空余时间：<br>
+      10. 在什么渠道知道的我：
+    </div>
+    <button id="copyWorkForm" style="width:100%; background:var(--ink); color:var(--bg); border:none; padding:0.65rem 1rem; border-radius:30px; font-family:'DM Mono',monospace; font-size:0.8rem; cursor:pointer; transition:background 0.2s;">
+      复制 · 发送至 QQ 3794023072
+    </button>
+  </div>
+</div>
+
+<!-- 回到顶部 -->
+<button id="backToTop" title="回到顶部">↑</button>
+
+<!-- 锚点导航 -->
+<nav class="nav-bar">
+  <a class="nav-pill" href="#sec-manga">📱 漫画</a>
+  <a class="nav-pill" href="#sec-girls">🌸 女性向</a>
+  <a class="nav-pill" href="#sec-drama-app">🎧 广播剧软件</a>
+  <a class="nav-pill" href="#sec-video">🎬 影视</a>
+  <a class="nav-pill" href="#sec-novel">📖 小说</a>
+  <a class="nav-pill" href="#sec-vpn">🪜 梯子</a>
+  <a class="nav-pill" href="#sec-ai">🤖 AI</a>
+  <a class="nav-pill" href="#sec-group">📚 肉文群</a>
+  <a class="nav-pill" href="#sec-find">🔍 代找</a>
+  <a class="nav-pill" href="#sec-drama">🎙️ 广播剧</a>
+  <a class="nav-pill" href="#sec-contact">📬 联系</a>
+</nav>
+
+<div class="notice">
+  📌 <strong>下单须知：</strong>下单后 48h 内无偿售后 · 敏感内容请走 QQ 联系 · 安装包默认仅安卓 · 下单无质量问题不退不换 · 下单默认成年
+</div>
+
+<main>
+
+  <!-- 漫画 -->
+  <section id="sec-manga">
+    <div class="section-label">📱 漫画</div>
+    <div class="card">
+      <div class="tag-list">
+        <button class="tag-btn" onclick="openPrice('漫蛙','有网站','5r')">漫蛙</button>
+        <button class="tag-btn" onclick="openPrice('拷贝漫画','','5r')">拷贝漫画</button>
+        <button class="tag-btn" onclick="openPrice('禁漫天堂','有网站','5r')">禁漫天堂</button>
+        <button class="tag-btn" onclick="openPrice('哔咔漫画','有网站','5r')">哔咔漫画</button>
+        <button class="tag-btn" onclick="openPrice('Ehviewer','','5r')">Ehviewer</button>
+        <button class="tag-btn" onclick="openPrice('懒漫','','5r')">懒漫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 女性向 -->
+  <section id="sec-girls">
+    <div class="section-label">🌸 女性向</div>
+    <div class="card">
+      <div class="item-row" onclick="openPrice('Fantia','日本创作者平台 · 需VPN · 需谷歌邮箱','5r')">
+        <div class="item-row-left"><div class="name">Fantia</div><div class="sub">日本创作者平台 · 需 VPN · 需谷歌邮箱</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+      <div class="item-row" onclick="openPrice('Pixiv','有二创🈲图','5r')">
+        <div class="item-row-left"><div class="name">Pixiv</div><div class="sub">有二创🈲图</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">持续寻找中</div>
+      <div class="card-desc">同类平台持续收录中 · 欢迎投稿</div>
+      <div class="card-desc" style="margin-top:0.4rem; color:var(--accent);">投稿有酬 · 私聊掌柜</div>
+    </div>
+  </section>
+
+  <!-- 广播剧软件 -->
+  <section id="sec-drama-app">
+    <div class="section-label">🎧 广播剧软件</div>
+    <div class="card">
+      <div class="tag-list">
+        <button class="tag-btn" onclick="openPrice('腐竹','','5r')">腐竹</button>
+        <button class="tag-btn" onclick="openPrice('蛙趣','','5r')">蛙趣</button>
+        <button class="tag-btn" onclick="openPrice('爱书音','','5r')">爱书音</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 影视 -->
+  <section id="sec-video">
+    <div class="section-label">🎬 影视</div>
+    <div class="card">
+      <div class="card-title">软件下载</div>
+      <div class="item-row" onclick="openPrice('囧次元','','3r')"><div class="item-row-left"><div class="name">囧次元</div></div><span class="item-row-arrow">›</span></div>
+      <div class="item-row" onclick="openPrice('lanerc','','4r')"><div class="item-row-left"><div class="name">lanerc</div></div><span class="item-row-arrow">›</span></div>
+      <div class="item-row" onclick="openPrice('kazumi','','5r')"><div class="item-row-left"><div class="name">kazumi</div></div><span class="item-row-arrow">›</span></div>
+      <div class="item-row" onclick="openPrice('Animeko','','6r')"><div class="item-row-left"><div class="name">Animeko</div></div><span class="item-row-arrow">›</span></div>
+      <div class="item-row" onclick="openPrice('追剧猫','','6r')"><div class="item-row-left"><div class="name">追剧猫</div></div><span class="item-row-arrow">›</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">网站</div>
+      <div class="item-row" onclick="openPrice('樱花动漫','','4r')"><div class="item-row-left"><div class="name">樱花动漫</div></div><span class="item-row-arrow">›</span></div>
+      <div class="item-row" onclick="openPrice('里番网站','需 VPN','4r')"><div class="item-row-left"><div class="name">里番网站</div><div class="sub">需 VPN</div></div><span class="item-row-arrow">›</span></div>
+    </div>
+  </section>
+
+  <!-- 小说网站 -->
+  <section id="sec-novel">
+    <div class="section-label">📖 小说网站</div>
+    <div class="card">
+      <div class="item-row" onclick="openPrice('AO3','有软件','4r')"><div class="item-row-left"><div class="name">AO3</div><div class="sub">有软件</div></div><span class="item-row-arrow">›</span></div>
+      <div class="item-row" onclick="openPrice('海棠','','5r')"><div class="item-row-left"><div class="name">海棠</div></div><span class="item-row-arrow">›</span></div>
+      <div class="item-row" onclick="openPrice('FC2博客','需 VPN','5r')"><div class="item-row-left"><div class="name">FC2博客</div><div class="sub">需 VPN</div></div><span class="item-row-arrow">›</span></div>
+    </div>
+  </section>
+
+  <!-- 梯子配置 -->
+  <section id="sec-vpn">
+    <div class="section-label">🪜 梯子配置</div>
+    <div class="card">
+      <div class="item-row" onclick="openPrice('方案一','共享节点 · 我来维护 · 开箱即用 · 续费5r/月','首次 10r')">
+        <div class="item-row-left"><div class="name">方案一</div><div class="sub">共享节点 · 开箱即用 · 续费 5r/月</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+      <div class="item-row" onclick="openPrice('方案二','专属节点 · 流量按需购 · 稳定不限速 · 续费2r起','首次 20r')">
+        <div class="item-row-left"><div class="name">方案二</div><div class="sub">专属节点 · 稳定不限速 · 续费 2r 起</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+      <div class="item-row" onclick="openPrice('方案三','教你自己买流量 · 永久会用 · 不依赖任何人','35r')">
+        <div class="item-row-left"><div class="name">方案三</div><div class="sub">教你自己买流量 · 永久会用</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 服务 -->
+  <section id="sec-ai">
+    <div class="section-label">🤖 AI 服务</div>
+    <div class="card">
+      <div class="item-row" onclick="openPrice('Claude / ChatGPT / Grok 注册教程','','价格私聊')">
+        <div class="item-row-left"><div class="name">Claude / ChatGPT / Grok 注册教程</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+      <div class="item-row" onclick="openPrice('API 接口对接','','价格私聊')">
+        <div class="item-row-left"><div class="name">API 接口对接</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+      <div class="item-row" onclick="openPrice('Feelin','','5r')">
+        <div class="item-row-left"><div class="name">Feelin</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+      <div class="item-row" onclick="openPrice('Chatbox','无违禁词 · 需自行配置 API','价格私聊')">
+        <div class="item-row-left"><div class="name">Chatbox</div><div class="sub">无违禁词 · 需自行配置 API</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 肉文小说群 -->
+  <section id="sec-group">
+    <div class="section-label">📚 肉文小说群</div>
+    <div class="highlight-card" style="cursor:pointer;" onclick="openPrice('肉文小说群植入','百篇起步 · 持续更新','10r / 位')">
+      <div class="card-title">肉文小说群植入</div>
+      <div class="card-desc">百篇起步 · 持续更新</div>
+      <div class="card-desc" style="margin-top:0.5rem;font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(255,255,255,0.4);">点击查看价格 ›</div>
+    </div>
+  </section>
+
+  <!-- 代找服务 -->
+  <section id="sec-find">
+    <div class="section-label">🔍 代找服务</div>
+    <div class="card">
+      <div class="item-row" onclick="openPrice('本子代找','仅找单本完结，超过一话另询价','5r 起')">
+        <div class="item-row-left"><div class="name">本子</div><div class="sub">仅找单本完结，超过一话另询价</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+      <div class="item-row" onclick="openPrice('小说代找','','2r 起')">
+        <div class="item-row-left"><div class="name">小说</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+      <div class="item-row" onclick="openPrice('广播剧代找','','3r 起')">
+        <div class="item-row-left"><div class="name">广播剧</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+      <div class="item-row" onclick="openPrice('游戏安装包代找','','5r 起')">
+        <div class="item-row-left"><div class="name">游戏安装包</div></div>
+        <span class="item-row-arrow">›</span>
+      </div>
+      <div class="card-desc" style="margin-top:0.8rem">💡 代找需提供：名字 · 平台 · 作者</div>
+    </div>
+  </section>
+
+  <!-- 广播剧单本 -->
+  <section id="sec-drama">
+    <div class="section-label">🎙️ 广播剧单本</div>
+    <div class="card">
+      <button class="toggle-btn" id="dramaToggle">查看剧目列表 ▾</button>
+      <div class="toggle-content" id="dramaList">
+        <div class="drama-list" style="margin-top:0.6rem;">
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('奇洛李维斯回信','现有库存','1r / 无库存 3r代找')">奇洛李维斯回信</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('交易沦陷','现有库存','1r / 无库存 3r代找')">交易沦陷</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('天官赐福','现有库存','1r / 无库存 3r代找')">天官赐福</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('欲言难止','现有库存','1r / 无库存 3r代找')">欲言难止</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('囚于永夜','现有库存','1r / 无库存 3r代找')">囚于永夜</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('谁把谁当真','现有库存','1r / 无库存 3r代找')">谁把谁当真</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('我在无限游戏里封神','现有库存','1r / 无库存 3r代找')">我在无限游戏里封神</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('破云','现有库存','1r / 无库存 3r代找')">破云</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('吞海','现有库存','1r / 无库存 3r代找')">吞海</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('撒野','现有库存','1r / 无库存 3r代找')">撒野</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('be狂魔求生系统','现有库存','1r / 无库存 3r代找')">be狂魔求生系统</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('将进酒','现有库存','1r / 无库存 3r代找')">将进酒</span>
+          <span class="drama-item" style="cursor:pointer;" onclick="openPrice('本能游戏','现有库存','1r / 无库存 3r代找')">本能游戏</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系方式 -->
+  <section id="sec-contact">
+    <div class="section-label">📬 联系方式</div>
+    <div class="contact-box">
+      <h3>🐧 联系掌柜 · 有问必答</h3>
+      <div class="contact-actions">
+        <button class="btn-copy" id="copyQQBtn">📋 复制 QQ 号</button>
+        <button class="btn-copy" id="copyContactMsg">💬 复制询问模板</button>
+      </div>
+      <p>⚠️ 敏感内容请走 QQ 联系<br>微信易封号，推荐 QQ 沟通</p>
+      <p style="margin-top:0.4rem">QQ：3794023072</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>语以跚小商铺 · 价格随时更新 · 以最新报价为准</footer>
+
+<script>
+  // Toast
+  function showToast(msg) {
+    const toast = document.getElementById('toast-message');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  async function copyText(text, msg) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    showToast(msg || '✓ 已复制');
+  }
+
+  // 收款码弹窗（统一入口）
+  const payModal = document.getElementById('payModal');
+  function openSectionPay() {
+    priceModal.classList.remove('open');
+    payModal.style.display = 'flex';
+  }
+  document.getElementById('closePayModal').addEventListener('click', () => {
+    payModal.style.display = 'none';
+  });
+  payModal.addEventListener('click', (e) => {
+    if (e.target === payModal) payModal.style.display = 'none';
+  });
+
+  document.getElementById('copyQQFromPay').addEventListener('click', () => {
+    copyText('3794023072', '✓ QQ号已复制');
+  });
+
+  document.getElementById('downloadPayBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = 'payment.png';
+    a.download = '收款码.png';
+    a.click();
+  });
+
+  // 价格弹窗
+  const priceModal = document.getElementById('priceModal');
+  document.getElementById('closePriceModal').addEventListener('click', () => {
+    priceModal.classList.remove('open');
+  });
+  priceModal.addEventListener('click', (e) => {
+    if (e.target === priceModal) priceModal.classList.remove('open');
+  });
+
+  document.getElementById('priceModalQQ').addEventListener('click', () => {
+    copyText('3794023072', '✓ QQ号已复制');
+  });
+  document.getElementById('priceModalPay').addEventListener('click', () => {
+    openSectionPay();
+  });
+
+  function openPrice(name, sub, price) {
+    document.getElementById('priceModalName').textContent = name;
+    document.getElementById('priceModalSub').textContent = sub;
+    document.getElementById('priceModalPrice').textContent = price;
+    const isConsult = price === '价格私聊';
+    const payBtn = document.getElementById('priceModalPay');
+    payBtn.style.display = isConsult ? 'none' : 'block';
+    priceModal.classList.add('open');
+  }
+
+  // 问卷浮窗
+  const quizModal = document.getElementById('quizModal');
+  document.getElementById('openQuizModal').addEventListener('click', () => {
+    quizModal.classList.add('open');
+  });
+  document.getElementById('closeQuizModal').addEventListener('click', () => {
+    quizModal.classList.remove('open');
+  });
+  quizModal.addEventListener('click', (e) => {
+    if (e.target === quizModal) quizModal.classList.remove('open');
+  });
+
+  // 问卷分类折叠
+  document.querySelectorAll('.quiz-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      const isOpen = target.classList.toggle('open');
+      btn.textContent = btn.textContent.slice(0, -1) + (isOpen ? '▴' : '▾');
+    });
+  });
+
+  // 干活浮窗
+  const workModal = document.getElementById('workModal');
+  document.getElementById('openWorkModal').addEventListener('click', () => {
+    workModal.classList.add('open');
+  });
+  document.getElementById('closeWorkModal').addEventListener('click', () => {
+    workModal.classList.remove('open');
+  });
+  workModal.addEventListener('click', (e) => {
+    if (e.target === workModal) workModal.classList.remove('open');
+  });
+
+  // 复制干活问卷
+  document.getElementById('copyWorkForm').addEventListener('click', () => {
+    const text = `【语以跚小商铺 · 干活申请】
+发送至 QQ：3794023072
+
+1. 喜欢钱吗？
+2. 名字：
+3. 年龄：
+4. 性别：
+5. 有没有赚钱经验：
+6. 有没有网上找各种东西的经验：
+7. 是否擅长与人沟通交流：
+8. 有什么爱好：
+9. 有多少空余时间：
+10. 在什么渠道知道的我：`;
+    copyText(text, '✓ 已复制，请去聊天框填写');
+  });
+
+  // 广播剧展开
+  const toggleBtn = document.getElementById('dramaToggle');
+  const dramaList = document.getElementById('dramaList');
+  toggleBtn.addEventListener('click', () => {
+    const isOpen = dramaList.classList.toggle('open');
+    toggleBtn.textContent = isOpen ? '收起列表 ▴' : '查看剧目列表 ▾';
+  });
+
+  // 复制QQ
+  document.getElementById('copyQQBtn').addEventListener('click', () => {
+    copyText('3794023072', '✓ QQ号已复制');
+  });
+
+  // 复制询问模板
+  document.getElementById('copyContactMsg').addEventListener('click', () => {
+    copyText('【语以跚小商铺咨询】\n您好！我想咨询：\n- 需求类型：\n- 具体名称：\n- 其他要求：', '✓ 模板已复制');
+  });
+
+  // 回到顶部
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 400);
+  });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
